@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for Veylo by Harsh Jain, 2026. Based on Hume Launcher by Petrobot (Apache-2.0). -->
 <resources>
     <string name="power_service_desc">Allows Veylo to put the TV to sleep, run the sleep timer, optionally redirect the Home button to Veylo and open your chosen app when the TV wakes.</string>
+    <string name="maker_credit">Made by Harsh Jain</string>
+    <string name="maker_accessible">Veylo, made by Harsh Jain. Based on Hume Launcher by Petrobot.</string>
 </resources>

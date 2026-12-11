@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for Veylo by Harsh Jain, 2026. Based on Hume Launcher by Petrobot (Apache-2.0). -->
 <resources>
     <style name="HomeTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar">
         <item name="android:windowBackground">@android:color/black</item>

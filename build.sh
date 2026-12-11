@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified for Veylo by Harsh Jain, 2026. Based on Hume Launcher by Petrobot (Apache-2.0).
 # Builds and signs build/Veylo.apk with plain SDK tools (no Gradle).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -23,7 +24,7 @@ rm -rf build && mkdir -p build/gen build/classes build/dex
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -o build/unsigned.apk -I "$JAR" --manifest AndroidManifest.xml \
     -A assets --java build/gen --min-sdk-version 26 --target-sdk-version 34 \
-    --version-code "${VERSION_CODE:-1}" --version-name "${VERSION_NAME:-1.0.0-beta.1}" build/res.zip
+    --version-code "${VERSION_CODE:-2}" --version-name "${VERSION_NAME:-1.0.0-beta.2}" build/res.zip
 
 javac -encoding UTF-8 --release 11 -classpath "$JAR" \
     -d build/classes $(find src build/gen -name '*.java')

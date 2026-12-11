@@ -1,10 +1,13 @@
+<!-- Modified for Veylo by Harsh Jain, 2026. Based on Hume Launcher by Petrobot (Apache-2.0). -->
 # Veylo
+
+Made by **Harsh Jain** · Based on [Hume Launcher](https://github.com/petrobot-admin/hume-launcher) by Petrobot.
 
 A cinematic home screen for Android TV and Google TV. Choose an app with the remote, see previews where available, and keep the original launcher installed.
 
-**[Download Veylo.apk](https://github.com/harshofficial951641/veylo/releases/download/v1.0.0-beta.1/Veylo.apk)** · [Release notes](https://github.com/harshofficial951641/veylo/releases/tag/v1.0.0-beta.1) · [Install with an AI agent](AGENTS.md) · [Remove Veylo](#remove-veylo)
+**[Download Veylo.apk](https://github.com/harshofficial951641/veylo/releases/download/v1.0.0-beta.2/Veylo.apk)** · [Release notes](https://github.com/harshofficial951641/veylo/releases/tag/v1.0.0-beta.2) · [Install with an AI agent](AGENTS.md) · [Remove Veylo](#remove-veylo)
 
-Android TV 8.0+ · Beta 1 · **Physical TV testing pending**, including Airtel Xstream. Some boxes block sideloading or reserve the Home button.
+Android TV 8.0+ · Beta 2 · **Physical TV testing pending**, including Airtel Xstream. Some boxes block sideloading or reserve the Home button.
 
 ## Give this to your AI agent
 
@@ -12,7 +15,7 @@ Android TV 8.0+ · Beta 1 · **Physical TV testing pending**, including Airtel X
 
 ## Just install the APK
 
-1. Download [Veylo.apk](https://github.com/harshofficial951641/veylo/releases/download/v1.0.0-beta.1/Veylo.apk) and transfer it to the TV by USB or a file transfer app.
+1. Download [Veylo.apk](https://github.com/harshofficial951641/veylo/releases/download/v1.0.0-beta.2/Veylo.apk) and transfer it to the TV by USB or a file transfer app.
 2. Open the APK in your TV file manager. If Android asks, allow this specific app to install unknown apps, confirm Install, then turn that permission back off.
 3. Open **Veylo** from Apps. Use the arrow keys and OK. Hold OK for app options. Press Back to close a panel.
 

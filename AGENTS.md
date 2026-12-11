@@ -23,7 +23,7 @@ python3 install.py
 6. A successful result means Android accepted the launch. Ask the user to confirm the picture and remote. Report any failure verbatim after removing private details. Do not retry checksum or signature failures by bypassing checks or uninstalling anything.
 7. Leave the default Home, stock apps and permissions alone. Never disable a package, grant privileged access, automate prompts, flash firmware or use root. For removal requests follow README.md and explain the loss of Veylo preferences first.
 
-If Python is unavailable but adb works, download [the pinned APK](https://github.com/harshofficial951641/veylo/releases/download/v1.0.0-beta.1/Veylo.apk), compare its SHA-256 to Veylo.apk.sha256, and verify the authorized target is Android TV API 26 or newer. Only then use these commands with the actual serial.
+If Python is unavailable but adb works, download [the pinned APK](https://github.com/harshofficial951641/veylo/releases/download/v1.0.0-beta.2/Veylo.apk), compare its SHA-256 to Veylo.apk.sha256, and verify the authorized target is Android TV API 26 or newer. Only then use these commands with the actual serial.
 
 ```sh
 adb -s SERIAL install -r Veylo.apk

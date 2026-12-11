@@ -10,8 +10,12 @@ This product includes third-party components under their own licences:
 - QR Code generator library (Java) — Copyright (c) Project Nayuki — MIT License
   (src/io/nayuki/qrcodegen)
 
-Veylo is an independent modification by Harsh, 2026.
+Veylo is an independent modification by Harsh Jain, 2026.
 Changes include the Home experience, brand, wallpaper, focus and motion,
 settings, installation tooling and safer defaults. The ocean wallpaper
 was generated for this project. App and service trademarks remain with
 their respective owners.
+
+The brush-H mark and public signature identify Harsh Jain as the maker
+of the Veylo adaptation. They are personal branding by Harsh Jain.
+No endorsement of other products is implied.

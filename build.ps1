@@ -19,7 +19,7 @@ try {
     Invoke-BuildTool "$taskBuildTools/aapt2.exe" @('compile','--dir','res','-o',"$taskBuild/res.zip")
     Invoke-BuildTool "$taskBuildTools/aapt2.exe" @('link','-o',"$taskBuild/unsigned.apk",'-I',$taskAndroidJar,
         '--manifest','AndroidManifest.xml','-A','assets','--java',"$taskBuild/gen",'--min-sdk-version','26',
-        '--target-sdk-version','34','--version-code','1','--version-name','1.0.0-beta.1',"$taskBuild/res.zip")
+        '--target-sdk-version','34','--version-code','2','--version-name','1.0.0-beta.2',"$taskBuild/res.zip")
     $taskSources = @(Get-ChildItem -LiteralPath "$taskRoot/src","$taskBuild/gen" -Filter '*.java' -Recurse |
         ForEach-Object { '"' + $_.FullName.Replace('\','/') + '"' })
     $taskSources | Set-Content -LiteralPath "$taskBuild/sources.txt" -Encoding ascii

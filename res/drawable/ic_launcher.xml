@@ -1,3 +1,4 @@
+<!-- Modified for Veylo by Harsh Jain, 2026. Based on Hume Launcher by Petrobot (Apache-2.0). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
     <path android:fillColor="#061E32" android:pathData="M0 0 H108 V108 H0 Z"/>
     <group android:translateX="18" android:translateY="29" android:scaleX="0.8" android:scaleY="0.8">

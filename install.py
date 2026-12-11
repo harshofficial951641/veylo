@@ -13,7 +13,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parent
 PACKAGE = "com.harsh.veylo"
 ACTIVITY = PACKAGE + "/.MainActivity"
-VERSION = "v1.0.0-beta.1"
+VERSION = "v1.0.0-beta.2"
 URL = "https://github.com/harshofficial951641/veylo/releases/download/" + VERSION + "/Veylo.apk"
 
 

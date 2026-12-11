@@ -1,3 +1,4 @@
+// Modified for Veylo by Harsh Jain, 2026. Based on Hume Launcher by Petrobot (Apache-2.0).
 /* Presentation admin — same logic as pb-marketer-tv's admin.js (pairing, library, single
    "Default" playlist, playback control), minus the admin lock, debug telemetry and app updater. */
 "use strict";

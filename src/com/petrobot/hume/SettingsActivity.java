@@ -75,7 +75,7 @@ public class SettingsActivity extends Activity {
     // Pages keep a native navigation path; rebuilding a page never adds a history entry.
     static final String ROOT = "root", PROFILES = "Profiles and Accounts", SHELF = "Top Shelf", PRESENT = "Presentation",
             INPUTS = "Inputs", WEATHER = "Weather", WATCHING = "Continue Watching", HOME = "Home",
-            PERMS = "Permissions", ABOUT = "About";
+            PERMS = "Permissions", ABOUT = "About", LICENSES = "Open Source";
 
     FrameLayout leftPane;
     ScrollView scroller;
@@ -204,6 +204,7 @@ public class SettingsActivity extends Activity {
             case HOME: pageHome(); break;
             case PERMS: pagePermissions(); break;
             case ABOUT: pageAbout(); break;
+            case LICENSES: pageLicenses(); break;
             default:
                 if (!DevicePages.show(this, p)) {
                     page = ROOT;
@@ -224,7 +225,8 @@ public class SettingsActivity extends Activity {
                 }
             }
         }
-        if (focus != null) focus.requestFocus();
+        if (LICENSES.equals(page)) scroller.requestFocus();
+        else if (focus != null) focus.requestFocus();
         final int scrollY = scrollPositions.getOrDefault(page, 0);
         scroller.post(() -> {
             if (version == renderVersion) scroller.scrollTo(0, scrollY);
@@ -458,7 +460,13 @@ public class SettingsActivity extends Activity {
         String title = p.equals(ROOT) ? "Settings" : p.startsWith(CHOICE) ? p.substring(CHOICE.length())
                 : netTitle != null ? netTitle : DevicePages.title(this, p);
         pageTitle.setText(title);
-        // tvOS keeps the Apple TV artwork in place across pages; only app pages show the app.
+        // The maker credit belongs to About only. Do not reuse it on other settings pages.
+        if (ABOUT.equals(p)) {
+            leftKind = ABOUT;
+            leftPane.removeAllViews();
+            addMakerCredit();
+            return;
+        }
         String kind = p.startsWith("app:") ? p : p.equals(PRESENT) ? PRESENT : "device";
         if (kind.equals(leftKind) && leftPane.getChildCount() > 0) return;
         leftKind = kind;
@@ -1006,9 +1014,80 @@ public class SettingsActivity extends Activity {
         }, () -> { });
         row("Model", () -> android.os.Build.MODEL, () -> { });
         row("Software Version", () -> "Veylo " + version().replace("-local.1", ""), () -> { });
-        row("Open Source", () -> "Hume Launcher / Petrobot", () ->
-                dialog("Open Source").setMessage("Based on Hume Launcher by Petrobot, licensed under Apache 2.0. Adapted by Harsh.\n\nVeylo is an independent Android TV launcher.")
-                        .setPositiveButton("Done", null).show());
+        row("Based on", () -> "Hume Launcher", () -> { });
+        row("Original developer", () -> "Petrobot", () -> { });
+        nav(LICENSES, () -> "Licenses");
+    }
+
+    private void addMakerCredit() {
+        LinearLayout credit = new LinearLayout(this);
+        credit.setOrientation(LinearLayout.VERTICAL);
+        credit.setGravity(Gravity.CENTER);
+        credit.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+        credit.setContentDescription(getString(R.string.maker_accessible));
+        credit.addView(creditImage(lightTheme ? R.drawable.harsh_mark : R.drawable.harsh_mark_white),
+                Ui.px(this, 98), Ui.px(this, 90));
+
+        TextView name = new TextView(this);
+        name.setText(R.string.maker_credit);
+        name.setTypeface(Ui.font(this, "semibold"));
+        name.setTextColor(pal.label);
+        name.setGravity(Gravity.CENTER);
+        name.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        Ui.textSize(name, 21);
+        name.setPadding(0, Ui.px(this, 15), 0, Ui.px(this, 10));
+        credit.addView(name);
+        credit.addView(creditImage(lightTheme ? R.drawable.harsh_signature : R.drawable.harsh_signature_white),
+                Ui.px(this, 144), Ui.px(this, 89));
+
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER);
+        leftPane.addView(credit, lp);
+        if (Motion.level() != Motion.OFF) {
+            credit.setAlpha(0f);
+            credit.animate().alpha(1f).setDuration(Motion.d(220)).setInterpolator(Motion.SETTLE).start();
+        }
+    }
+
+    private ImageView creditImage(int resource) {
+        ImageView image = new ImageView(this);
+        image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        image.setImageResource(resource);
+        image.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        return image;
+    }
+
+    private void pageLicenses() {
+        addNotice("Attribution", "licenses/NOTICE.txt");
+        addNotice("Apache License 2.0", "licenses/Apache-2.0.txt");
+        addNotice("QR Code generator", "licenses/Nayuki-MIT.txt");
+        addNotice("Inter", "fonts/Inter-LICENSE.txt");
+    }
+
+    private void addNotice(String title, String asset) {
+        section(title);
+        TextView text = new TextView(this);
+        text.setTypeface(Ui.font(this, "regular"));
+        text.setTextColor(pal.label);
+        Ui.textSize(text, 14);
+        text.setLineSpacing(0, 1.13f);
+        int pad = Ui.px(this, 14);
+        text.setPadding(pad, 0, pad, pad);
+        try (java.io.BufferedReader in = new java.io.BufferedReader(new java.io.InputStreamReader(
+                getAssets().open(asset), java.nio.charset.StandardCharsets.UTF_8))) {
+            StringBuilder content = new StringBuilder();
+            String line;
+            while ((line = in.readLine()) != null) {
+                String trimmed = line.trim();
+                if (trimmed.isEmpty()) content.append("\n\n");
+                else content.append(trimmed).append(' ');
+            }
+            text.setText(content.toString().trim());
+        } catch (java.io.IOException e) {
+            android.util.Log.e("Veylo", "Missing notice " + asset, e);
+            text.setText("Unable to read " + asset);
+        }
+        list.addView(text);
     }
 
     boolean screensaverAllowed() {
