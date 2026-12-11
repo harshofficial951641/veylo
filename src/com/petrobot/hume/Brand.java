@@ -1,0 +1,34 @@
+// Modified for Veylo by Harsh, 2026. Based on Hume Launcher (Apache-2.0).
+package com.harsh.veylo;
+
+import android.graphics.Matrix;
+import android.graphics.Path;
+import android.graphics.RectF;
+
+final class Brand {
+    private Brand() {}
+    static final String SYMBOL = "M0 6 L23 6 Q27 6 30 12 L47 41 L32 63 Q26 62 23 56 Z M25 62 L57 10 Q63 1 73 1 L91 1 L57 55 Q52 63 43 63 Z";
+    static final String WORDMARK = "M0 0 L600 0 Q680 0 740 120 L1140 800 L800 1480 Q650 1480 560 1300 Z M650 1480 L1430 180 Q1540 0 1750 0 L2230 0 L1460 1300 Q1370 1480 1180 1480 Z M3232 1480 2709 -10H3044L3285 715Q3319 822 3355.0 942.5Q3391 1063 3431 1200Q3470 1063 3504.5 942.5Q3539 822 3572 715L3805 -10H4136L3624 1480ZM4706 1504Q4546 1504 4427.5 1433.0Q4309 1362 4243.5 1237.5Q4178 1113 4178 953Q4178 792 4244.5 667.0Q4311 542 4428.0 471.0Q4545 400 4696 400Q4852 400 4968.5 469.5Q5085 539 5150.5 662.5Q5216 786 5216 947V1026H4465Q4469 1143 4534.0 1213.0Q4599 1283 4715 1283Q4801 1283 4858.5 1246.0Q4916 1209 4936 1148H5205Q5186 1253 5116.0 1333.0Q5046 1413 4940.0 1458.5Q4834 1504 4706 1504ZM4467 838H4938Q4927 739 4864.5 681.5Q4802 624 4702 624Q4603 624 4541.0 681.5Q4479 739 4467 838ZM5375 1898V1665H5509Q5562 1665 5587.5 1639.5Q5613 1614 5634 1553L5663 1476L5257 424H5566L5743 946Q5761 1003 5778.5 1060.0Q5796 1117 5813 1174Q5830 1117 5848.0 1059.5Q5866 1002 5884 946L6062 424H6368L5903 1643Q5853 1775 5773.0 1836.5Q5693 1898 5570 1898ZM6753 -10V1480H6458V-10ZM7426 1504Q7266 1504 7145.5 1435.0Q7025 1366 6957.5 1242.5Q6890 1119 6890 953Q6890 787 6957.5 663.0Q7025 539 7145.5 469.5Q7266 400 7426 400Q7587 400 7707.5 469.5Q7828 539 7895.5 663.0Q7963 787 7963 953Q7963 1118 7895.5 1242.0Q7828 1366 7707.5 1435.0Q7587 1504 7426 1504ZM7426 1265Q7534 1265 7600.0 1182.5Q7666 1100 7666 953Q7666 805 7600.0 722.0Q7534 639 7426 639Q7319 639 7253.0 722.0Q7187 805 7187 953Q7187 1100 7253.0 1182.5Q7319 1265 7426 1265Z";
+
+    /** The path scaled to fit {@code height}, its top-left at (x, y). Returns its width via out[0]. */
+    static Path fit(String data, float x, float y, float height, float[] outWidth) {
+        Path p = AppleArt.parse(data);
+        RectF b = new RectF();
+        p.computeBounds(b, true);
+        float s = height / b.height();
+        Matrix m = new Matrix();
+        m.setTranslate(-b.left, -b.top);
+        m.postScale(s, s);
+        m.postTranslate(x, y);
+        p.transform(m);
+        if (outWidth != null) outWidth[0] = b.width() * s;
+        return p;
+    }
+
+    static float aspect(String data) {
+        Path p = AppleArt.parse(data);
+        RectF b = new RectF();
+        p.computeBounds(b, true);
+        return b.width() / b.height();
+    }
+}

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_service_desc">Allows Veylo to put the TV to sleep, run the sleep timer, optionally redirect the Home button to Veylo and open your chosen app when the TV wakes.</string>
+</resources>

@@ -1,0 +1,17 @@
+build/
+build-local/
+latest-build.txt
+signing.keystore
+debug.keystore
+*.jks
+keystore-password.txt
+*.apk
+*.idsig
+*.keystore
+*.p12
+*.dpapi
+*.pem
+.env*
+__pycache__/
+platform-tools/
+.DS_Store

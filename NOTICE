@@ -1,0 +1,17 @@
+Hume Launcher
+Copyright 2026 Petrobot
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party components under their own licences:
+
+- Inter typeface — Copyright the Inter Project Authors — SIL Open Font License 1.1
+  (assets/fonts/Inter-LICENSE.txt)
+- QR Code generator library (Java) — Copyright (c) Project Nayuki — MIT License
+  (src/io/nayuki/qrcodegen)
+
+Veylo is an independent modification by Harsh, 2026.
+Changes include the Home experience, brand, wallpaper, focus and motion,
+settings, installation tooling and safer defaults. The ocean wallpaper
+was generated for this project. App and service trademarks remain with
+their respective owners.
